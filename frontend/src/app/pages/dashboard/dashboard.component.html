@@ -1,0 +1,77 @@
+<div class="dashboard-grid">
+  <mat-card class="summary-card">
+    <mat-card-header>
+      <mat-card-title>Total Users</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="summary-metric">{{ userCount }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="summary-card">
+    <mat-card-header>
+      <mat-card-title>Total Profiles</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="summary-metric">{{ profileCount }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="summary-card">
+    <mat-card-header>
+      <mat-card-title>Total Systems</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="summary-metric">{{ systemCount }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Logins by Period</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ngx-charts-bar-vertical
+        [results]="loginsByPeriod"
+        [xAxis]="true"
+        [yAxis]="true"
+        [legend]="false"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        xAxisLabel="Day"
+        yAxisLabel="Logins">
+      </ngx-charts-bar-vertical>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Users by Profile</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ngx-charts-pie-chart
+        [results]="usersByProfile"
+        [legend]="true"
+        [labels]="true">
+      </ngx-charts-pie-chart>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>New Systems Over Time</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ngx-charts-line-chart
+        [results]="newSystemsOverTime"
+        [xAxis]="true"
+        [yAxis]="true"
+        [legend]="false"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        xAxisLabel="Month"
+        yAxisLabel="New Systems">
+      </ngx-charts-line-chart>
+    </mat-card-content>
+  </mat-card>
+</div>

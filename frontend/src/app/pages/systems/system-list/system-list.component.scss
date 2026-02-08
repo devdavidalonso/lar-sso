@@ -1,0 +1,24 @@
+.system-list-container {
+  position: relative;
+}
+
+.mat-elevation-z8 {
+  width: 100%;
+}
+
+.fab-bottom-right {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+@media (max-width: 600px) {
+  .mat-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .mat-column-id {
+    display: none;
+  }
+}

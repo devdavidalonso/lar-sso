@@ -1,0 +1,24 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  text-align: center;
+}
+
+.summary-metric {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.chart-card {
+  min-height: 300px;
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

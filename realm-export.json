@@ -1,0 +1,154 @@
+{
+  "realm": "lar-sso",
+  "enabled": true,
+  "users": [
+    {
+      "username": "user",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "gestor",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Gestor"
+      ]
+    },
+    {
+      "username": "professor",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Professor"
+      ]
+    },
+    {
+      "username": "aluno",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Aluno"
+      ]
+    },
+    {
+      "username": "responsavel",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Responsável"
+      ]
+    },
+    {
+      "username": "administrador",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Administrador"
+      ]
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "User role"
+      },
+      {
+        "name": "admin",
+        "description": "Admin role"
+      },
+      {
+        "name": "Administrador",
+        "description": "Acesso completo ao sistema, incluindo configurações e dados sensíveis"
+      },
+      {
+        "name": "Gestor",
+        "description": "Gerenciamento de cursos, matrículas e relatórios gerenciais"
+      },
+      {
+        "name": "Professor",
+        "description": "Registro de presenças, acompanhamento de alunos, comunicações"
+      },
+      {
+        "name": "Aluno",
+        "description": "Visualização de dados próprios, acesso a materiais e certificados"
+      },
+      {
+        "name": "Responsável",
+        "description": "Acompanhamento do aluno, recebimento de notificações"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "lar-client",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "https://oauth.pstmn.io/v1/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:4200",
+        "+"
+      ],
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true
+    }
+  ]
+}

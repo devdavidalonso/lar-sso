@@ -1,0 +1,46 @@
+.assignments-container {
+  padding: 20px;
+}
+
+.sections-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.section-card {
+  display: flex;
+  flex-direction: column;
+}
+
+mat-card-content {
+  flex-grow: 1;
+}
+
+.button-container {
+  margin-top: 20px;
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .sections-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .button-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background-color: white;
+    text-align: center;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .button-container button {
+    width: 100%;
+  }
+}

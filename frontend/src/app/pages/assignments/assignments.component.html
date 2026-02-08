@@ -1,0 +1,58 @@
+<div class="assignments-container">
+  <form [formGroup]="assignmentForm" (ngSubmit)="onSubmit()">
+    <div class="sections-wrapper">
+      <!-- User Selection Section -->
+      <mat-card class="section-card">
+        <mat-card-header>
+          <mat-card-title>Select User</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-form-field appearance="fill">
+            <mat-label>User</mat-label>
+            <input type="text" matInput formControlName="user" [matAutocomplete]="auto">
+            <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayUser">
+              <mat-option *ngFor="let user of filteredUsers | async" [value]="user">
+                {{ user.username }}
+              </mat-option>
+            </mat-autocomplete>
+            <mat-spinner *ngIf="loading" matSuffix [diameter]="20"></mat-spinner>
+            <mat-error *ngIf="assignmentForm.get('user')?.hasError('required')">User is required</mat-error>
+          </mat-form-field>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Roles Selection Section -->
+      <mat-card class="section-card">
+        <mat-card-header>
+          <mat-card-title>Select Roles</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-selection-list formControlName="roles">
+            <mat-list-option *ngFor="let role of roles" [value]="role.id">
+              {{ role.name }}
+            </mat-list-option>
+          </mat-selection-list>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Systems Selection Section -->
+      <mat-card class="section-card">
+        <mat-card-header>
+          <mat-card-title>Select Systems</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-selection-list formControlName="systems">
+            <mat-list-option *ngFor="let system of systems" [value]="system.id">
+              {{ system.name }}
+            </mat-list-option>
+          </mat-selection-list>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="button-container">
+      <button mat-raised-button color="primary" type="submit" [disabled]="loading">Salvar Associações</button>
+      <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+    </div>
+  </form>
+</div>

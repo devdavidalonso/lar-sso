@@ -1,0 +1,19 @@
+# Node / Angular
+node_modules/
+dist/
+.env
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Binaries for programs and plugins
+bin/
+
+# General
+.idea/
+.vscode/
+*.log
