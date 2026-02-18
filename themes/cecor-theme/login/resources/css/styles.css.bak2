@@ -1,0 +1,231 @@
+/* Cecor Theme - Login Styles */
+
+/* Background */
+.login-pf-page {
+    background: #f4f4f4 !important; /* Light neutral background */
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* Card Container */
+.card-pf {
+    background: white !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+    padding: 2.5rem !important;
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+    border-top: 5px solid #f0ad4e !important; /* Orange Branding (matching button) */
+    position: relative;
+    z-index: 10;
+}
+
+/* Header/Title Container - Dual Logo Handling */
+#kc-header {
+    margin-bottom: 2rem;
+    text-align: center;
+    width: 100%;
+    flex: 0 0 auto;
+    
+    /* Paulo Rossi Logo (Top) */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Top Logo: Paulo Rossi */
+#kc-header::before {
+    content: '';
+    display: block;
+    background-image: url('../img/paulo-rossi.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    width: 300px;
+    height: 100px; /* Adjust based on image aspect ratio */
+    margin-bottom: 10px;
+}
+
+/* Bottom Logo: CECOR (in wrapper) */
+#kc-header-wrapper {
+    /* Text fallback */
+    color: transparent !important;
+    
+    /* CECOR Logo Image */
+    background-image: url('../img/logo.png'); /* The blue transparent placeholder or real logo */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 60px; /* Smaller than top logo */
+    width: 200px;
+    
+    display: block;
+    visibility: visible !important;
+}
+
+/* Form Area */
+#kc-content {
+    width: 100%;
+}
+
+#kc-content-wrapper {
+    margin-top: 0;
+}
+
+#kc-form-wrapper {
+    display: block;
+}
+
+/* Labels */
+.control-label {
+    font-weight: 600 !important;
+    color: #555 !important;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Inputs */
+input.form-control {
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    height: 45px !important;
+    padding: 10px !important;
+    font-size: 1rem !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+}
+
+input.form-control:focus {
+    border-color: #0056b3 !important; /* Blue focus */
+    box-shadow: 0 0 0 3px rgba(0,86,179,0.1) !important;
+    outline: none !important;
+}
+
+/* Buttons */
+#kc-form-buttons {
+    margin-top: 1.5rem;
+}
+
+input[type="submit"], input[name="login"] {
+    background-color: #f0ad4e !important; /* Orange/Yellow from "Quero ajudar" */
+    border: none !important;
+    border-radius: 4px !important;
+    color: white !important;
+    padding: 12px !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    width: 100% !important;
+    cursor: pointer !important;
+    transition: background 0.3s ease;
+    text-transform: uppercase;
+}
+
+input[type="submit"]:hover, input[name="login"]:hover {
+    background-color: #ec971f !important; /* Darker orange on hover */
+}
+
+/* Links */
+#kc-info-wrapper, #kc-registration {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+a {
+    color: #0056b3 !important; /* Blue links */
+    text-decoration: none !important;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline !important;
+}
+
+/* Alert Messages */
+.alert {
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: #ffeeee;
+    border: 1px solid #ffccd1;
+    color: #c00;
+}
+
+/* --- Language Selector Fix --- */
+#kc-locale {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+#kc-locale-dropdown {
+    display: inline-block;
+    position: relative;
+}
+
+#kc-locale-dropdown ul {
+    display: none;
+    position: absolute;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    list-style: none;
+    padding: 5px 0;
+    margin: 0;
+    width: 140px;
+    right: 0;
+    top: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000;
+}
+
+#kc-locale-dropdown:hover ul {
+    display: block;
+}
+
+#kc-locale-dropdown a {
+    color: #333 !important;
+    padding: 8px 15px;
+    display: block;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+#kc-locale-dropdown a:hover {
+    background-color: #f7f7f7;
+    color: #0056b3 !important;
+    text-decoration: none !important;
+}
+
+#kc-current-locale-link {
+    font-weight: 600;
+    color: #555 !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#kc-current-locale-link:after {
+    content: '▼';
+    font-size: 0.7em;
+    color: #777;
+}

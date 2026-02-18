@@ -26,7 +26,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 export class UserFormComponent implements OnInit {
   userForm: FormGroup;
   isEditMode = false;
-  userId: number | null = null;
+  userId: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -36,16 +36,18 @@ export class UserFormComponent implements OnInit {
   ) {
     this.userForm = this.fb.group({
       username: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email]],
+      firstName: ['', [Validators.required]],
+      lastName: ['', [Validators.required]],
       password: ['', []] 
     });
   }
-
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       const id = params.get('id');
       if (id) {
         this.isEditMode = true;
-        this.userId = +id;
+        this.userId = id;
         this.userForm.get('password')?.setValidators([]);
         // In a real app, you would fetch user data from a service
         // and patch the form values.

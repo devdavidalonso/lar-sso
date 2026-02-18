@@ -73,8 +73,12 @@ services:
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
       JAVA_OPTS: "-Xms512m -Xmx1024m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m"
+      KC_HOSTNAME_URL: http://localhost:8081
+      KC_HOSTNAME_ADMIN_URL: http://localhost:8081
     volumes:
       - ./realm-export.json:/opt/keycloak/data/import/realm-export.json
+      - ./themes/lar-theme:/opt/keycloak/themes/lar-theme
+      - ./themes/cecor-theme:/opt/keycloak/themes/cecor-theme
     ports:
       - "8081:8080"
     depends_on:

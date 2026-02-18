@@ -12,13 +12,19 @@ import { CommonModule } from '@angular/common';
 })
 export class AuthCallbackComponent implements OnInit {
 
-  constructor(private ssoService: SsoService, private router: Router) { }
+  constructor(private readonly ssoService: SsoService, private readonly router: Router) { }
 
   ngOnInit() {
-    if (this.ssoService.isLoggedIn()) {
-      this.router.navigate(['/portal']);
-    } else {
-      this.router.navigate(['/sso-login']);
-    }
+    // Wait a moment for the OAuth service to process the callback
+    // The loadDiscoveryDocumentAndTryLogin in SsoService should handle the token exchange
+    setTimeout(() => {
+      if (this.ssoService.isLoggedIn()) {
+        console.log('Auth callback: Login successful, redirecting to portal');
+        this.router.navigate(['/portal']);
+      } else {
+        console.log('Auth callback: Login failed, redirecting to home');
+        this.router.navigate(['/']);
+      }
+    }, 500);
   }
 }

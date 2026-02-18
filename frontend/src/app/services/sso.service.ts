@@ -7,21 +7,22 @@ import { authCodeFlowConfig } from '../sso.config';
 })
 export class SsoService {
 
-  constructor(private oauthService: OAuthService) {
+  constructor(private readonly oauthService: OAuthService) {
     // Configuration moved to AppComponent to avoid circular dependency
   }
 
   configure() {
     this.oauthService.configure(authCodeFlowConfig);
-    this.oauthService.loadDiscoveryDocumentAndTryLogin().then(() => {
-      console.log('SSO: Discovery document loaded and login attempted');
+    // Use loadDiscoveryDocumentAndTryLogin to process callback if returning from Keycloak
+    // This won't redirect automatically on first visit
+    this.oauthService.loadDiscoveryDocumentAndTryLogin().then(loggedIn => {
+      console.log('SSO: Initialized, logged in:', loggedIn);
     }).catch(err => {
-      console.error('SSO: Failed to load discovery document', err);
+      console.error('SSO: Initialization failed', err);
     });
   }
 
   login() {
-    console.log('SSO: Login requested');
     this.oauthService.initCodeFlow();
   }
 

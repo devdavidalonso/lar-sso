@@ -10,10 +10,7 @@ export const authCodeFlowConfig: AuthConfig = {
   // The SPA's id. The SPA is registerd with this id at the auth-server
   clientId: 'lar-client',
 
-  // Just needed if your auth server demands a secret. In general, this
-  // is a sign that the auth server is not configured with SPAs in mind
-  // and it's better to use a public client.
-  // dummyClientSecret: 'secret',
+  // set the scope for the permissions the client should request
 
   responseType: 'code',
 
@@ -24,5 +21,6 @@ export const authCodeFlowConfig: AuthConfig = {
   scope: 'openid profile email offline_access',
 
   showDebugInformation: true,
-  requireHttps: false, // Important for localhost
+
+  requireHttps: false
 };

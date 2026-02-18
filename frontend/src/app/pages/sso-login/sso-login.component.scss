@@ -1,7 +1,68 @@
 .login-container {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); // Deep Blue Gradient
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+  mat-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .brand-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fbbf24; // Gold
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  mat-card-subtitle {
+    font-size: 1.1rem;
+    color: #64748b;
+  }
+
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+
+    p {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  }
+
+  .action-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    button {
+      width: 100%;
+      background-color: #0f172a; // Deep Blue button
+      color: white;
+      padding: 8px 16px;
+      font-weight: 500;
+      
+      &:hover {
+        background-color: #1e293b;
+      }
+    }
+  }
 }

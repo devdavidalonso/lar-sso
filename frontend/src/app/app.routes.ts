@@ -15,8 +15,6 @@ import { SsoLoginComponent } from './pages/sso-login/sso-login.component';
 import { AuthCallbackComponent } from './pages/auth-callback/auth-callback.component';
 
 export const routes: Routes = [
-    { path: 'login', redirectTo: 'sso-login', pathMatch: 'full' },
-    { path: 'sso-login', component: SsoLoginComponent },
     { path: 'auth-callback', component: AuthCallbackComponent },
     { path: 'forgot-password', component: ForgotPasswordComponent },
     {
@@ -38,5 +36,7 @@ export const routes: Routes = [
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]
     },
-    { path: '', redirectTo: 'sso-login', pathMatch: 'full' }
+    // Redirect root to portal. AuthGuard will handle login if needed.
+    { path: '', redirectTo: 'portal', pathMatch: 'full' },
+    { path: '**', redirectTo: 'portal' } 
 ];

@@ -22,7 +22,7 @@ import { Router, RouterModule } from '@angular/router';
   styleUrls: ['./user-list.component.scss']
 })
 export class UserListComponent implements OnInit {
-  displayedColumns: string[] = ['id', 'username', 'actions'];
+  displayedColumns: string[] = ['username', 'email', 'firstName', 'lastName', 'actions'];
   dataSource: User[] = [];
 
   constructor(private router: Router, private userService: UserService) {}
@@ -38,16 +38,18 @@ export class UserListComponent implements OnInit {
   }
 
   editUser(user: User): void {
-    this.router.navigate(['/portal/users/edit', user.id]);
+    // this.router.navigate(['/portal/users/edit', user.id]);
   }
 
+  /*
   deleteUser(user: User): void {
-    if (confirm(`Are you sure you want to delete ${user.username}?`)) {
+    if (confirm(`Are you sure you want to delete ${user.username}?`) && user.id) {
       this.userService.deleteUser(user.id).subscribe(() => {
         this.loadUsers();
       });
     }
   }
+  */
 
   addUser(): void {
     this.router.navigate(['/portal/users/new']);

@@ -1,5 +1,6 @@
 {
   "realm": "lar-sso",
+  "loginTheme": "lar-theme",
   "enabled": true,
   "users": [
     {
@@ -12,9 +13,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "user"
-      ]
+      "realmRoles": ["user"]
     },
     {
       "username": "admin",
@@ -26,9 +25,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "admin"
-      ]
+      "realmRoles": ["admin"]
     },
     {
       "username": "gestor",
@@ -40,9 +37,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "Gestor"
-      ]
+      "realmRoles": ["Gestor"]
     },
     {
       "username": "professor",
@@ -54,9 +49,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "Professor"
-      ]
+      "realmRoles": ["Professor"]
     },
     {
       "username": "aluno",
@@ -68,9 +61,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "Aluno"
-      ]
+      "realmRoles": ["Aluno"]
     },
     {
       "username": "responsavel",
@@ -82,9 +73,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "Responsável"
-      ]
+      "realmRoles": ["Responsável"]
     },
     {
       "username": "administrador",
@@ -96,9 +85,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": [
-        "Administrador"
-      ]
+      "realmRoles": ["Administrador"]
     }
   ],
   "roles": {
@@ -142,10 +129,7 @@
         "http://localhost:4200/*",
         "https://oauth.pstmn.io/v1/callback"
       ],
-      "webOrigins": [
-        "http://localhost:4200",
-        "+"
-      ],
+      "webOrigins": ["http://localhost:4200", "+"],
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": true
@@ -156,14 +140,8 @@
       "publicClient": false,
       "clientAuthenticatorType": "client-secret",
       "secret": "cecor-staging-secret",
-      "redirectUris": [
-        "http://localhost:4201/*",
-        "http://localhost:8081/*"
-      ],
-      "webOrigins": [
-        "http://localhost:4201",
-        "http://localhost:8081"
-      ],
+      "redirectUris": ["http://localhost:4201/*", "http://localhost:8081/*"],
+      "webOrigins": ["http://localhost:4201", "http://localhost:8081"],
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": true,
